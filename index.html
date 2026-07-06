@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Музыка поэзии — платформа для любителей поэзии и музыки</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">♪</span>
+        Музыка поэзии
+      </a>
+      <button class="nav-toggle" aria-label="Меню">☰</button>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html" class="active">Главная</a></li>
+          <li><a href="pages/catalog.html">Каталог</a></li>
+          <li><a href="pages/articles.html">Статьи</a></li>
+          <li><a href="pages/howto.html">Как пользоваться</a></li>
+          <li><a href="pages/about-site.html">О сайте</a></li>
+          <li><a href="pages/about-author.html">Об авторе</a></li>
+          <li><a href="pages/feedback.html">Обратная связь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="reveal">Поэзия, <span style="-webkit-text-fill-color:initial;color:var(--accent-amber);">ожившая</span> в музыке</h1>
+      <p class="reveal reveal-delay-1">Некоммерческая платформа, где стихи современных поэтов обретают новое звучание. Слушайте, читайте, вдохновляйтесь.</p>
+      <div class="hero-actions reveal reveal-delay-2">
+        <a href="#poets" class="btn btn-primary btn-glow">Поэты</a>
+        <a href="pages/catalog.html" class="btn btn-outline">Каталог песен</a>
+        <a href="pages/howto.html" class="btn btn-outline">Как пользоваться</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="poets" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Современные поэты</h2>
+      <p class="section-subtitle reveal reveal-delay-1">Авторы, чьи стихи стали песнями на нашем сайте</p>
+      <div class="poets-grid" id="poetsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:rgba(124,58,237,0.03);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <h2 class="section-title reveal">О проекте</h2>
+      <p class="section-subtitle reveal reveal-delay-1" style="max-width:700px;margin:0 auto 32px;">
+        «Музыка поэзии» — некоммерческий проект, объединяющий слово и музыку.
+        Мы создаём песни на стихи современных поэтов с их разрешения, чтобы
+        познакомить широкую аудиторию с красотой поэтического слова.
+      </p>
+      <div class="reveal reveal-delay-2" style="text-align:center;">
+        <a href="pages/about-site.html" class="btn btn-secondary">Подробнее о проекте</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Музыка поэзии</h4>
+        <p>Некоммерческая платформа, объединяющая поэзию и музыку. Проект создан с любовью к искусству.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul class="footer-links">
+          <li><a href="pages/catalog.html">Каталог песен</a></li>
+          <li><a href="pages/articles.html">Статьи</a></li>
+          <li><a href="pages/howto.html">Как пользоваться</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul class="footer-links">
+          <li><a href="pages/feedback.html">Обратная связь</a></li>
+          <li><a href="pages/about-author.html">Об авторе</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Музыка поэзии. Все права защищены.
+    </div>
+  </footer>
+
+  <script src="js/data/content.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var grid = document.getElementById('poetsGrid');
+      siteData.poets.forEach(function (poet, i) {
+        var worksCount = poet.works.filter(function (w) { return w.hasSong; }).length;
+        var card = document.createElement('div');
+        card.className = 'poet-card reveal reveal-delay-' + Math.min(i + 1, 4);
+        card.innerHTML =
+          '<div class="poet-avatar">' + poet.initials + '</div>' +
+          '<h3>' + poet.name + '</h3>' +
+          '<p>' + poet.shortBio + '</p>' +
+          '<p style="font-size:0.85rem;color:var(--text-muted);">Песен: ' + worksCount + '</p>' +
+          '<a href="pages/poet.html?id=' + poet.id + '" class="btn btn-secondary" style="margin-top:10px;">Подробнее</a>';
+        grid.appendChild(card);
+      });
+    });
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
